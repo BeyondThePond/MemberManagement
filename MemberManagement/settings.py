@@ -225,7 +225,11 @@ EMAIL_FROM = "Alumni Association Portal <portal@portal.jacobs-alumni.de>"
 CURRENCIES = ("EUR", "USD")
 BASE_CURRENCY = "EUR"
 EXCHANGE_BACKEND = "djmoney.contrib.exchange.backends.FixerBackend"
-FIXER_URL = "https://api.exchangerate.host/latest?symbols=" + ",".join(CURRENCIES)
+# Same response shape as Fixer, no access key needed (ECB reference rates, updated daily)
+FIXER_URL = (
+    "https://allratestoday.com/api/compat/exchangerate-host/latest?symbols="
+    + ",".join(CURRENCIES)
+)
 FIXER_ACCESS_KEY = "dummy"
 
 # Donation receipts settings
